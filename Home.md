@@ -1826,10 +1826,10 @@ class JustForFun
         DateTime.Now.Print(); // <- более простая альтернатива вызова метода, так тоже будет работать;
         DateTime.Now.IsDayOfWeek(DayOfWeek.Monday); // <- мы также можем вводить параметры, если заранее об этом позаботимся;
     }
-    }
+}
 
-    static class MyExtensions
-    {
+static class MyExtensions
+{
     public static void Print(this DateTime dateTime) // <- используя ключевое слово "this" и указывая тип, для которого мы хотим создать расширение;
     {
         Console.WriteLine(dateTime.ToString());
@@ -1838,11 +1838,11 @@ class JustForFun
     {                                        // То сначала мы указываем тип, для которого пишется расширение, а потом уже наши переменные;
         return dateTime.DayOfWeek == dayOfWeek;
     }
-    }
+}
 
 
-    class JustForLulz
-    {
+class JustForLulz
+{
     static void Main()
     {
         DateTime currentDateTime = DateTime.Now;
@@ -1857,11 +1857,11 @@ class JustForFun
 ```cs
 partial class HotClass // <- благодаря ключевому слову "partial" мы можем хранить весь класс в абсолютно разных файлах;
 {
-static void Main()
-{
-    PrintHelloWorld(); // <- мы видим здесь, что других методов у класса "HotClass" нет;
-    // Мы можем вызвать данный метод, т.к. он находится в том же классе, просто вынесен в отдельный файл "Class.cs";
-}
+    static void Main()
+    {
+        PrintHelloWorld(); // <- мы видим здесь, что других методов у класса "HotClass" нет;
+        // Мы можем вызвать данный метод, т.к. он находится в том же классе, просто вынесен в отдельный файл "Class.cs";
+    }
 }
 ```
 
@@ -1913,9 +1913,10 @@ class Amogus // Создаем обычный класс...
         this.a = a;
         this.b = b;
     }
-    }
-    class Bebs
-    {
+}
+
+class Bebs
+{
     static void Main()
     {
         Amogus sus = new Amogus(3, 5); // <- помимо того, что мы можем создать конструктор...
@@ -2034,49 +2035,49 @@ class SwedishMeatballs
 
 ```cs
 class Class1 {
-public void PrintPLS()
-{
-    Console.WriteLine("Hello, world!");
-}
-} // <- создаем обычный класс;
+    public void PrintPLS()
+    {
+        Console.WriteLine("Hello, world!");
+    }
+    } // <- создаем обычный класс;
 class Class2 : Class1 { } // <- создаем еще один класс и наследуем его от класса "Class1";
 class RedHotChilliPeppers
 {
-static void Main()
-{
-    Class1 new_class = new Class2(); // <- мы указываем типом переменной "new_class" класс "Class1"...
-                                        // и т.к. "Class1" является родительским для "Class2", то мы вполне спокойно можем проворачивать такую штуку;
-    object object1 = "Hello, world!"; // "System.Object" является родительским для всех типов объектов;
-    object object2 = 5; // Поэтому мы не указываем здесь какой-то конкретный тип, по типу "int" или "float";
-    object object3 = 5.3f;
-    Class1 classic = new Class1();
-    classic.PrintPLS();
-    object new_classic = new Class1();
-    // new_classic.PrintPLS(); <- мы не можем использовать методы класса, если ранее мы поместили ссылку на него под тип "object";
-    // Т.е. мы можем вызывать методы класса "System.Object", но не можем вызывать методы класса "Class1";
-    Class1 old_classic = (Class1)new_classic; // <- используем явное приведение, чтобы поместить ссылку на наш класс в переменную;
-    //Class1 old_classic = new_classic; <- такое преобразование небезопасно, и компилятор тупо не даст тебе его сделать;
-    old_classic.PrintPLS(); // <- и теперь уже мы можем использовать методы нашего класса "Class1";
-
-    object text = "Some really useful peace of text";
-    //Class1 classique = (Class1) text; <- такое явное преобразование вызовет исключение, т.к. тип "string" имеет совершенно иную "архитектуру";
-    Class1 classique = text as Class1; // <- в данном случае при использовании ключевого слова "as" идет либо успешное, либо нет преобразование;
-    if (classique != null) // <- делаем проверку, нормально ли прошло преобразование...
+    static void Main()
     {
-        classique.PrintPLS(); // <- и если да, то вызываем метод, специфичный конкретно для класса "Class1";
-    }
+        Class1 new_class = new Class2(); // <- мы указываем типом переменной "new_class" класс "Class1"...
+                                            // и т.к. "Class1" является родительским для "Class2", то мы вполне спокойно можем проворачивать такую штуку;
+        object object1 = "Hello, world!"; // "System.Object" является родительским для всех типов объектов;
+        object object2 = 5; // Поэтому мы не указываем здесь какой-то конкретный тип, по типу "int" или "float";
+        object object3 = 5.3f;
+        Class1 classic = new Class1();
+        classic.PrintPLS();
+        object new_classic = new Class1();
+        // new_classic.PrintPLS(); <- мы не можем использовать методы класса, если ранее мы поместили ссылку на него под тип "object";
+        // Т.е. мы можем вызывать методы класса "System.Object", но не можем вызывать методы класса "Class1";
+        Class1 old_classic = (Class1)new_classic; // <- используем явное приведение, чтобы поместить ссылку на наш класс в переменную;
+        //Class1 old_classic = new_classic; <- такое преобразование небезопасно, и компилятор тупо не даст тебе его сделать;
+        old_classic.PrintPLS(); // <- и теперь уже мы можем использовать методы нашего класса "Class1";
 
-    object object4 = new Class1();
-    if (object4 is Class1) // <- благодаря ключевому слову "is" мы можем проверить, действительно ли типом данного объекта является "Class1";
-    {                     // Т.к. из-за проверки выше мы явно уверены, что полученный объект уже ТОЧНО является "Class1"...
-        Class1 my_object = (Class1)object4; // <- мы используем явное приведение...
-        my_object.PrintPLS(); // <- и вызываем специфичный для класса метод;
+        object text = "Some really useful peace of text";
+        //Class1 classique = (Class1) text; <- такое явное преобразование вызовет исключение, т.к. тип "string" имеет совершенно иную "архитектуру";
+        Class1 classique = text as Class1; // <- в данном случае при использовании ключевого слова "as" идет либо успешное, либо нет преобразование;
+        if (classique != null) // <- делаем проверку, нормально ли прошло преобразование...
+        {
+            classique.PrintPLS(); // <- и если да, то вызываем метод, специфичный конкретно для класса "Class1";
+        }
+
+        object object4 = new Class1();
+        if (object4 is Class1) // <- благодаря ключевому слову "is" мы можем проверить, действительно ли типом данного объекта является "Class1";
+        {                     // Т.к. из-за проверки выше мы явно уверены, что полученный объект уже ТОЧНО является "Class1"...
+            Class1 my_object = (Class1)object4; // <- мы используем явное приведение...
+            my_object.PrintPLS(); // <- и вызываем специфичный для класса метод;
+        }
+        if (object4 is Class1 my_object2) // <- мы также можем создать переменную прямо в "if", экономя аж одну строчку кода;
+        {                                 // Это создаст переменную и сразу приведет его к указанному типу;
+            my_object2.PrintPLS();        // И дальше используя эту переменную мы можем делать вСяКиЕ шТуКи;
+        }
     }
-    if (object4 is Class1 my_object2) // <- мы также можем создать переменную прямо в "if", экономя аж одну строчку кода;
-    {                                 // Это создаст переменную и сразу приведет его к указанному типу;
-        my_object2.PrintPLS();        // И дальше используя эту переменную мы можем делать вСяКиЕ шТуКи;
-    }
-}
 }
 ```
 
